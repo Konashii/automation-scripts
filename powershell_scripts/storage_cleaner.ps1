@@ -5,11 +5,25 @@
 
 # This line is so that errors are ignored so you can just sit back and relax while your system is clearing up :3
 $ErrorActionPreference='silentlycontinue'
-$USER = $env:USERPROFILE
 
+# Unnecessary Windows Files
+Remove-Item -Force -Recuse -Path "C:\Windows\Temp\*"
+Remove-Item -Force -Recurse -Path "C:\Windows\Logs\*"
+Remove-Item -Force -Recurse -Path "C:\ProgramData\Microsoft\Windows\WER\ReportArchive\*"
+Remove-Item -Force -Recurse -Path "C:\ProgramData\Microsoft\Windows\WER\ReportQueue\*"
 Remove-Item -Force -Recurse -Path "$USER\OneDrive\Pictures\Screenshots\*"
 Remove-Item -Force -Recurse -Path "$USER\AppData\Local\Temp\*"
-Remove-Item -Force -Recurse -Path "$USER\AppData\Local\Mozilla\Firefox\Profiles\b5nl7bmj.default-release\cache2\entries\*"
-Remove-Item -Force -Recurse -Path "C:\Windows\Logs\*"
+
+
+# FireFox Cache
+$firefoxProfile = Get-ChildItem "$env:APPDATA\Mozilla\Firefox\Profiles" -Directory | Where-Object {$_.Name -match '.+\.default-release$'}
+Remove-Item -Force -Recurse -Path "$env:APPDATA\Mozilla\Firefox\Profiles\$firefoxProfile\cache2\entries\*"
+Remove-Item -Force -Recurse -Path "$env:APPDATA\Mozilla\Firefox\Profiles\$firefoxProfile\startupCache\*"
+
+# Google Chrome Cache
+Remove-Item -Force -Recurse -Path "$env:APPDATA\Google\Chrome\User Data\DEFAULT\Cache\*"
+
+# Microsoft Edge Cache
+Remove-Item -Force -Recurse -Path "$env:APPDATA\Microsoft\Edge\User Data\Default\Cache\*"
 
 Clear-RecycleBin -Force
